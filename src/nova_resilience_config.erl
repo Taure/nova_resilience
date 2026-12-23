@@ -12,7 +12,7 @@ with clear messages instead of cryptic crashes during provisioning.
 -export([validate/1]).
 
 -doc "Validate a dependency config. Returns ok or {error, [binary()]}.".
--spec validate(map()) -> ok | {error, [binary()]}.
+-spec validate(term()) -> ok | {error, [binary()]}.
 validate(Config) when is_map(Config) ->
     Errors = lists:flatten([
         validate_required(Config),

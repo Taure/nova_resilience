@@ -167,7 +167,7 @@ stop_named(Name) ->
     case whereis(Name) of
         undefined ->
             ok;
-        Pid ->
+        Pid when is_pid(Pid) ->
             unlink(Pid),
             gen_server:stop(Pid, shutdown, 5000)
     end.

@@ -93,7 +93,7 @@ post_request_emits_deadline_exceeded_test(_Config) ->
     telemetry:attach(
         <<"deadline-exceeded-test">>,
         [nova_resilience, request, deadline_exceeded],
-        fun(_Event, _Measurements, Metadata, Pid) ->
+        fun(_Event, _Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {deadline_exceeded, Metadata}
         end,
         Self

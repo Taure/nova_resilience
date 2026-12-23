@@ -68,7 +68,7 @@ call_start_stop_telemetry_test(_Config) ->
             [nova_resilience, call, start],
             [nova_resilience, call, stop]
         ],
-        fun(Event, Measurements, Metadata, Pid) ->
+        fun(Event, Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {telemetry, Event, Measurements, Metadata}
         end,
         Self
@@ -93,7 +93,7 @@ call_exception_telemetry_test(_Config) ->
     telemetry:attach(
         <<"call-exception-test">>,
         [nova_resilience, call, exception],
-        fun(_Event, Measurements, Metadata, Pid) ->
+        fun(_Event, Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {exception, Measurements, Metadata}
         end,
         Self
@@ -118,7 +118,7 @@ dependency_registered_telemetry_test(_Config) ->
     telemetry:attach(
         <<"dep-registered-test">>,
         [nova_resilience, dependency, registered],
-        fun(_Event, Measurements, Metadata, Pid) ->
+        fun(_Event, Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {registered, Measurements, Metadata}
         end,
         Self
@@ -136,7 +136,7 @@ dependency_unregistered_telemetry_test(_Config) ->
     telemetry:attach(
         <<"dep-unregistered-test">>,
         [nova_resilience, dependency, unregistered],
-        fun(_Event, Measurements, Metadata, Pid) ->
+        fun(_Event, Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {unregistered, Measurements, Metadata}
         end,
         Self
