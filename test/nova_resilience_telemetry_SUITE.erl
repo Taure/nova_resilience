@@ -99,7 +99,11 @@ call_exception_telemetry_test(_Config) ->
         Self
     ),
     ok = nova_resilience:register_dependency(err_svc, #{type => custom}),
-    catch nova_resilience:call(err_svc, fun() -> error(boom) end),
+    try nova_resilience:call(err_svc, fun() -> error(boom) end) of
+        _ -> ct:fail(expected_boom)
+    catch
+        error:boom -> ok
+    end,
     receive
         {exception, #{duration := D}, #{dep := err_svc, class := error, reason := boom}} when
             D >= 0
