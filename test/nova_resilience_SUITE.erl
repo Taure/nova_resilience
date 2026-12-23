@@ -88,7 +88,11 @@ call_circuit_open_test(_Config) ->
     %% Trip the breaker by sending failures
     lists:foreach(
         fun(_) ->
-            catch nova_resilience:call(failing_svc, fun() -> error(boom) end)
+            try nova_resilience:call(failing_svc, fun() -> error(boom) end) of
+                _ -> ok
+            catch
+                error:boom -> ok
+            end
         end,
         lists:seq(1, 5)
     ),
