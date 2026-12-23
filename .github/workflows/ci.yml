@@ -19,6 +19,11 @@ jobs:
       enable-elp-lint: true
       enable-elp-eqwalize: true
       elp-eqwalize-scope: 'all'
+      enable-ct: true
+      enable-coverage: true
+      enable-mutate: true
+      mutate-test-framework: ct
+      mutate-diff: true
     secrets: inherit
 
   release:
