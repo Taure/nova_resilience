@@ -108,7 +108,7 @@ shutdown_priority_order_test(_Config) ->
     telemetry:attach_many(
         <<"shutdown-order-test">>,
         [[nova_resilience, dependency, unregistered]],
-        fun(_Event, _Measurements, Metadata, Pid) ->
+        fun(_Event, _Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {unregistered, maps:get(name, Metadata)}
         end,
         Self
@@ -156,7 +156,7 @@ shutdown_emits_telemetry_test(_Config) ->
             [nova_resilience, shutdown, stop],
             [nova_resilience, gate, not_ready]
         ],
-        fun(Event, Measurements, _Metadata, Pid) ->
+        fun(Event, Measurements, _Metadata, Pid) when is_pid(Pid) ->
             Pid ! {telemetry, Event, Measurements}
         end,
         Self

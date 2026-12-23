@@ -126,7 +126,7 @@ ready_emits_telemetry_test(_Config) ->
     telemetry:attach(
         <<"gate-ready-test">>,
         [nova_resilience, gate, ready],
-        fun(_Event, Measurements, _Metadata, Pid) ->
+        fun(_Event, Measurements, _Metadata, Pid) when is_pid(Pid) ->
             Pid ! {gate_ready, Measurements}
         end,
         Self
@@ -143,7 +143,7 @@ not_ready_emits_telemetry_test(_Config) ->
     telemetry:attach(
         <<"gate-not-ready-test">>,
         [nova_resilience, gate, not_ready],
-        fun(_Event, _Measurements, Metadata, Pid) ->
+        fun(_Event, _Measurements, Metadata, Pid) when is_pid(Pid) ->
             Pid ! {gate_not_ready, Metadata}
         end,
         Self

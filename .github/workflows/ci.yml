@@ -16,6 +16,9 @@ jobs:
       enable-audit: true
       audit-provenance: true
       enable-summary: true
+      enable-elp-lint: true
+      enable-elp-eqwalize: true
+      elp-eqwalize-scope: 'all'
     secrets: inherit
 
   release:
